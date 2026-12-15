@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+.next-server.log
+.next-server.pid
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
