@@ -13,6 +13,7 @@ export type OrderRequest = z.infer<typeof orderRequestSchema>;
 
 export type CompleteOrder = OrderRequest & {
   orderId: string;
+  createdAt: string;
   dateTime: string;
   productName: string;
   pricePerPiece: number;

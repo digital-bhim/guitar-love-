@@ -36,6 +36,7 @@ export async function POST(request: NextRequest) {
     const order: CompleteOrder = {
       ...parsed.data,
       orderId: makeOrderId(),
+      createdAt: now.toISOString(),
       dateTime: `${dateTime} (Nepal Time)`,
       productName: product.name,
       pricePerPiece: product.offerPrice,

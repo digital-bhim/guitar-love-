@@ -54,12 +54,12 @@ Never commit `.env.local`. On Vercel, add these under **Project Settings → Env
 ## Create the Google Sheet
 
 1. Create a spreadsheet in Google Sheets.
-2. Rename the first tab to `Orders` (or match `GOOGLE_SHEET_TAB_NAME`). The API writes the header automatically when row 1 is empty. You may also add these columns manually in row 1, in this exact order:
+2. You may create a tab named `Orders` (or match `GOOGLE_SHEET_TAB_NAME`). If it does not exist, the API creates it automatically. It also writes the header when row 1 is empty. The columns are:
 
    `Order ID`, `Date & Time`, `Customer Name`, `Phone Number`, `Email Address`, `Exact Location`, `Product Name`, `Quantity`, `Price Per Piece`, `Total Price`, `Payment Method`, `Order Status`, `Notes`
 
-3. Select row 1 and choose **Data → Create a filter**. Freeze it with **View → Freeze → 1 row**. Optional: use bold text, a dark fill, and white text for a clear header.
-4. Select column L from row 2 downward, choose **Data → Data validation → Dropdown**, and add:
+3. The API automatically applies the premium black-and-gold header, warm alternating row colors, filters, a frozen header, hidden gridlines, readable column widths, Nepal timezone, elegant date formatting, and NPR currency formatting.
+4. Column L automatically receives a color-coded dropdown with these statuses:
 
    - New Order
    - Order Confirmed
