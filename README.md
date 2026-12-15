@@ -58,7 +58,7 @@ Never commit `.env.local`. On Vercel, add these under **Project Settings → Env
 
    `Order ID`, `Date & Time`, `Customer Name`, `Phone Number`, `Email Address`, `Exact Location`, `Product Name`, `Quantity`, `Price Per Piece`, `Total Price`, `Payment Method`, `Order Status`, `Notes`
 
-3. The API automatically applies the premium black-and-gold header, warm alternating row colors, filters, a frozen header, hidden gridlines, readable column widths, Nepal timezone, elegant date formatting, and NPR currency formatting.
+3. The API automatically applies the premium black-and-gold header, consistent soft-yellow order rows, filters, a frozen header, hidden gridlines, readable column widths, Nepal timezone, elegant date formatting, and NPR currency formatting.
 4. Column L automatically receives a color-coded dropdown with these statuses:
 
    - New Order

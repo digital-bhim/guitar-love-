@@ -13,6 +13,7 @@ const colors = {
   cream: { red: 0.961, green: 0.945, blue: 0.91 },
   warmWhite: { red: 0.995, green: 0.988, blue: 0.969 },
   softGold: { red: 0.969, green: 0.918, blue: 0.804 },
+  orderYellow: { red: 1, green: 0.965, blue: 0.72 },
   green: { red: 0.82, green: 0.93, blue: 0.84 },
   blue: { red: 0.82, green: 0.9, blue: 0.98 },
   red: { red: 0.96, green: 0.82, blue: 0.8 },
@@ -127,8 +128,14 @@ async function prepareOrderSheet(
     {
       repeatCell: {
         range: { sheetId, startRowIndex: 1, endRowIndex: 1000, startColumnIndex: 0, endColumnIndex: 13 },
-        cell: { userEnteredFormat: { verticalAlignment: "MIDDLE", textFormat: { fontFamily: "Arial", fontSize: 10 } } },
-        fields: "userEnteredFormat.verticalAlignment,userEnteredFormat.textFormat",
+        cell: {
+          userEnteredFormat: {
+            backgroundColor: colors.orderYellow,
+            verticalAlignment: "MIDDLE",
+            textFormat: { foregroundColor: colors.black, fontFamily: "Arial", fontSize: 10 },
+          },
+        },
+        fields: "userEnteredFormat.backgroundColor,userEnteredFormat.verticalAlignment,userEnteredFormat.textFormat",
       },
     },
     {
@@ -240,6 +247,6 @@ export async function saveOrderToSheet(order: CompleteOrder) {
 
   // Sheets may drop pre-applied formats when appending a new physical row.
   // Reapplying the idempotent design guarantees every new order inherits the
-  // date, currency, banding, dropdown, filter, and status presentation.
+  // date, currency, yellow rows, dropdown, filter, and status presentation.
   await prepareOrderSheet(sheets, spreadsheetId, tabName);
 }
