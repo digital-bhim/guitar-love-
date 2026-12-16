@@ -6,6 +6,7 @@ import { Check, LockKeyhole, PackageCheck, ShieldCheck, Truck, WalletCards } fro
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { formatNpr, products, type ProductId } from "@/lib/catalog";
+import { getEmailTypoSuggestion } from "@/lib/email-validation";
 
 type Props = { productId: ProductId; initialQuantity: number };
 type Fields = "fullName" | "phone" | "email" | "location";
@@ -28,7 +29,12 @@ export function CheckoutForm({ productId, initialQuantity }: Props) {
     const location = String(form.get("location") || "").trim();
     if (fullName.length < 2) next.fullName = "Please enter your full name.";
     if (!/^(?:\+977[- ]?)?9\d{9}$/.test(phone)) next.phone = "Enter a valid Nepal mobile number, such as 9841186218.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "Enter a valid email address.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      next.email = "Enter a valid email address.";
+    } else {
+      const suggestion = getEmailTypoSuggestion(email);
+      if (suggestion) next.email = `This email domain looks misspelled. Did you mean ${suggestion}?`;
+    }
     if (location.length < 5) next.location = "Kindly share your exact location.";
     return next;
   }
