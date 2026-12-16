@@ -35,6 +35,10 @@ The customer never submits a trusted price. Checkout sends the selected catalog 
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public site URL, such as `https://your-domain.com` |
+| `NEXT_PUBLIC_SUPPORT_PHONE` | Click-to-call number, preferably in international format |
+| `NEXT_PUBLIC_SUPPORT_PHONE_DISPLAY` | Human-readable version of the support number |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | Public customer-support email shown on the website |
+| `NEXT_PUBLIC_INSTAGRAM_URL` | Full Instagram profile URL; omit it to hide the link |
 | `BUSINESS_EMAIL` | Inbox receiving new-order notifications (`digitaltamang51@gmail.com`) |
 | `EMAIL_FROM` | Verified sender, e.g. `The Guitar House <digitaltamang51@gmail.com>` |
 | `BRAND_NAME` | Name displayed in emails |

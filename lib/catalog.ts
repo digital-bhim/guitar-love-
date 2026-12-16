@@ -1,3 +1,5 @@
+import { supportPhoneDisplay } from "@/lib/site-config";
+
 export const products = {
   cherry: {
     id: "cherry",
@@ -48,6 +50,6 @@ export const faqs = [
   ["What is the price of the electric guitar?", "Regular prices range from NPR 25,000 to NPR 50,000. With the current 10% offer, prices range from NPR 22,500 to NPR 45,000."],
   ["Do you provide free delivery across Nepal?", "Yes. Delivery is free across Nepal. Our team will confirm the estimated delivery time after you place your order."],
   ["Is Cash on Delivery available?", "Yes. You can pay in cash when your guitar arrives. No advance payment is required."],
-  ["Does the guitar come with a warranty and accessories?", "Warranty coverage and included accessories depend on the model. Please call 0533783526 for exact details before purchasing."],
+  ["Does the guitar come with a warranty and accessories?", `Warranty coverage and included accessories depend on the model. Please call ${supportPhoneDisplay} for exact details before purchasing.`],
   ["How can I place an order?", "Choose a finish and quantity, select Order Now, and enter your delivery details. A representative will call to confirm the order."],
 ] as const;

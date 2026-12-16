@@ -4,6 +4,8 @@ import { products } from "@/lib/catalog";
 import { orderRequestSchema, type CompleteOrder } from "@/lib/order-schema";
 import { saveOrderToSheet } from "@/lib/server/google-sheets";
 import { sendOrderEmails } from "@/lib/server/email";
+import { assertEmailDomainReceivesMail, EmailDomainError } from "@/lib/server/email-domain";
+import { supportPhoneDisplay } from "@/lib/site-config";
 
 export const runtime = "nodejs";
 
@@ -28,6 +30,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Please correct the highlighted fields.", fields: parsed.error.flatten().fieldErrors }, { status: 400 });
     }
 
+    try {
+      await assertEmailDomainReceivesMail(parsed.data.email);
+    } catch (error) {
+      if (error instanceof EmailDomainError) {
+        return NextResponse.json({ error: "Please correct the highlighted fields.", fields: { email: [error.message] } }, { status: 400 });
+      }
+      throw error;
+    }
+
     const product = products[parsed.data.productId];
     const now = new Date();
     const dateTime = new Intl.DateTimeFormat("en-GB", {
@@ -47,7 +58,16 @@ export async function POST(request: NextRequest) {
     };
 
     await saveOrderToSheet(order);
-    await sendOrderEmails(order);
+    try {
+      await sendOrderEmails(order);
+    } catch (error) {
+      console.error("Order notification failed after the order was saved", { orderId: order.orderId, error });
+      return NextResponse.json({
+        error: `Your order ${order.orderId} was saved, but a confirmation email could not be delivered. Please do not submit it again; call ${supportPhoneDisplay} for help.`,
+        saved: true,
+        order: { orderId: order.orderId, productName: order.productName, quantity: order.quantity, totalPrice: order.totalPrice, paymentMethod: order.paymentMethod },
+      }, { status: 502 });
+    }
 
     return NextResponse.json({
       success: true,
@@ -55,9 +75,6 @@ export async function POST(request: NextRequest) {
     }, { status: 201 });
   } catch (error) {
     console.error("Order submission failed", error);
-    const message = error instanceof Error && error.message.startsWith("The order was saved")
-      ? error.message
-      : "We could not submit your order right now. Please try again or call 0533783526.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: `We could not submit your order right now. Please try again or call ${supportPhoneDisplay}.` }, { status: 500 });
   }
 }

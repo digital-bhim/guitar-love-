@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { getEmailTypoSuggestion } from "@/lib/email-validation";
 
-const customerEmailSchema = z.email("Enter a valid email address.").superRefine((email, context) => {
+const customerEmailSchema = z.string().trim().pipe(z.email("Enter a valid email address.")).superRefine((email, context) => {
   const suggestion = getEmailTypoSuggestion(email);
   if (suggestion) {
     context.addIssue({

@@ -85,7 +85,7 @@ export function ProductLanding() {
           <div className="product-info">
             <span className="eyebrow">The signature collection</span>
             <h2 className="section-title">Electric guitars with <em>presence.</em></h2>
-            <div className="rating">★★★★★ <span>Chosen by musicians across Nepal</span></div>
+            <div className="rating"><span>Designed for musicians across Nepal</span></div>
             <p className="lead">Premium finishes, expressive character, and a comfortable playing experience—ready for practice, recording, and performance.</p>
 
             <div className="variant-tabs" aria-label="Choose a finish">
@@ -139,7 +139,7 @@ export function ProductLanding() {
 
       <section className="testimonials" id="reviews">
         <div className="section-shell">
-          <div className="section-head"><div><span className="eyebrow">Player stories</span><h2 className="section-title">Loved from the <em>first chord.</em></h2></div><p>Real words from players building their musical journey with The Guitar House.</p></div>
+          <div className="section-head"><div><span className="eyebrow">Player stories</span><h2 className="section-title">Loved from the <em>first chord.</em></h2></div><p>Demo testimonials for layout preview. Replace these with verified customer feedback before launch.</p></div>
           <div className="review-grid">
             <article className="review-card"><span className="quote">“</span><blockquote>The guitar looks absolutely stunning. I love the Cherry Red finish, and playing it makes my daily practice more enjoyable.</blockquote><div className="reviewer"><strong>Suman K.</strong>Kathmandu · Cherry Red</div></article>
             <article className="review-card"><span className="quote">“</span><blockquote>This is my first electric guitar. The team helped me choose the right model within my budget.</blockquote><div className="reviewer"><strong>Anisha T.</strong>Lalitpur · First-time player</div></article>

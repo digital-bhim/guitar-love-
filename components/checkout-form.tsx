@@ -16,6 +16,7 @@ export function CheckoutForm({ productId, initialQuantity }: Props) {
   const router = useRouter();
   const [quantity, setQuantity] = useState(initialQuantity);
   const [submitting, setSubmitting] = useState(false);
+  const [orderSaved, setOrderSaved] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState("");
   const product = products[productId];
@@ -65,6 +66,12 @@ export function CheckoutForm({ productId, initialQuantity }: Props) {
           for (const key of Object.keys(data.fields) as Fields[]) apiErrors[key] = data.fields[key]?.[0];
           setErrors(apiErrors);
         }
+        if (data.saved) {
+          setOrderSaved(true);
+          setServerError(data.error || "Your order was saved, but confirmation delivery needs attention. Please do not submit it again.");
+          setSubmitting(false);
+          return;
+        }
         throw new Error(data.error || "Order submission failed.");
       }
       const order = data.order;
@@ -93,7 +100,7 @@ export function CheckoutForm({ productId, initialQuantity }: Props) {
               <div className="field full"><label htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" aria-invalid={!!errors.email} />{errors.email && <div className="field-error">{errors.email}</div>}</div>
               <div className="field full"><label htmlFor="location">Exact delivery location</label><textarea id="location" name="location" autoComplete="street-address" placeholder="Kindly share your exact location" aria-invalid={!!errors.location} />{errors.location && <div className="field-error">{errors.location}</div>}</div>
             </div>
-            <button className="btn btn-primary submit-btn" type="submit" disabled={submitting}>{submitting ? "Submitting Order..." : <>Order now · {formatNpr(total)}</>}</button>
+            <button className="btn btn-primary submit-btn" type="submit" disabled={submitting || orderSaved}>{orderSaved ? "Order saved — contact the store" : submitting ? "Submitting Order..." : <>Order now · {formatNpr(total)}</>}</button>
             <div className="checkout-assurance"><span><ShieldCheck size={14} /> Details kept private</span><span><PackageCheck size={14} /> Phone confirmation</span><span><Truck size={14} /> Free delivery</span></div>
           </form>
 

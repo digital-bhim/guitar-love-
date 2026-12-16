@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 import type { CompleteOrder } from "@/lib/order-schema";
 import { formatNpr } from "@/lib/catalog";
+import { supportPhone, supportPhoneDisplay } from "@/lib/site-config";
 
 function required(name: string) {
   const value = process.env[name]?.trim();
@@ -62,7 +63,7 @@ export async function sendOrderEmails(order: CompleteOrder) {
     <div style="background:#f7f3eb;padding:20px;margin:24px 0;"><div style="color:#8b692b;text-transform:uppercase;font-size:10px;font-weight:bold;letter-spacing:2px;margin-bottom:8px;">Order ID</div><div style="font-size:18px;font-weight:bold;">${orderId}</div></div>
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0">${row("Product", productName)}${row("Quantity", String(order.quantity))}${row("Total price", formatNpr(order.totalPrice), true)}${row("Payment method", order.paymentMethod)}</table>
     <div style="border:1px solid #e5dccb;padding:18px;margin:26px 0;color:#5c3828;font-size:14px;line-height:1.6;"><strong>What happens next?</strong><br>Our sales representative will call you soon to confirm your order.</div>
-    <p style="color:#625d55;font-size:14px;line-height:1.7;">Questions? Reply to this email or call us at <a href="tel:0533783526" style="color:#8b692b;">0533783526</a>.</p><p style="color:#625d55;font-size:14px;line-height:1.7;">Thank you,<br><strong>${brand}</strong></p>`;
+    <p style="color:#625d55;font-size:14px;line-height:1.7;">Questions? Reply to this email or call us at <a href="tel:${escapeHtml(supportPhone)}" style="color:#8b692b;">${escapeHtml(supportPhoneDisplay)}</a>.</p><p style="color:#625d55;font-size:14px;line-height:1.7;">Thank you,<br><strong>${brand}</strong></p>`;
 
   const [businessResult, customerResult] = await Promise.allSettled([
     transporter.sendMail({ from, to: businessEmail, replyTo: order.email, subject: `New Product Order Received - ${order.orderId}`, html: emailShell(brand, "New order received", `New order ${order.orderId}`, businessContent) }),
