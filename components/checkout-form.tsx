@@ -101,7 +101,7 @@ export function CheckoutForm({ productId, initialQuantity }: Props) {
               <div className="field full"><label htmlFor="location">Exact delivery location</label><textarea id="location" name="location" autoComplete="street-address" placeholder="Kindly share your exact location" aria-invalid={!!errors.location} />{errors.location && <div className="field-error">{errors.location}</div>}</div>
             </div>
             <button className="btn btn-primary submit-btn" type="submit" disabled={submitting || orderSaved}>{orderSaved ? "Order saved — contact the store" : submitting ? "Submitting Order..." : <>Order now · {formatNpr(total)}</>}</button>
-            <div className="checkout-assurance"><span><ShieldCheck size={14} /> Details kept private</span><span><PackageCheck size={14} /> Phone confirmation</span><span><Truck size={14} /> Free delivery</span></div>
+            <div className="checkout-assurance"><span><ShieldCheck size={14} /> One-year warranty</span><span><PackageCheck size={14} /> Phone confirmation</span><span><Truck size={14} /> Free Nepal delivery</span></div>
           </form>
 
           <aside className="summary-card">
@@ -118,7 +118,7 @@ export function CheckoutForm({ productId, initialQuantity }: Props) {
               <div className="summary-line total"><span>Total</span><span>{formatNpr(total)}</span></div>
             </div>
             <div className="cod-box"><WalletCards size={24} /><div><strong>Cash on Delivery</strong><small>Pay in cash when your guitar arrives.</small></div></div>
-            <p style={{ color: "#777066", fontSize: 11, lineHeight: 1.6, marginTop: 20 }}><Check size={13} style={{ display: "inline", marginRight: 5 }} />A representative will call to confirm model specifications, availability, accessories, and warranty before dispatch.</p>
+            <p style={{ color: "#777066", fontSize: 11, lineHeight: 1.6, marginTop: 20 }}><Check size={13} style={{ display: "inline", marginRight: 5 }} />A representative will call to confirm model specifications, availability, accessories, and the included one-year warranty before dispatch.</p>
           </aside>
         </div>
       </div>

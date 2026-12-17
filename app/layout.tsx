@@ -35,7 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <p>Premium instruments for every chapter of your musical story.</p>
             </div>
             <div><span className="footer-label">Customer care</span><a href={`tel:${supportPhone}`}><Phone size={16} /> {supportPhoneDisplay}</a><a href={`mailto:${supportEmail}`}><Headphones size={16} /> Email support</a></div>
-            <div><span className="footer-label">Order with confidence</span><p>Free delivery across Nepal<br />Cash on Delivery available</p></div>
+            <div><span className="footer-label">Order with confidence</span><p>Free delivery across Nepal<br />One-year warranty<br />Cash on Delivery available</p></div>
             <div><span className="footer-label">Follow the sound</span>{instagramUrl ? <a href={instagramUrl} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram</a> : <p>Instagram link coming soon</p>}</div>
           </div>
           <div className="copyright">© {new Date().getFullYear()} The Guitar House. All rights reserved.</div>

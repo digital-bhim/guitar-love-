@@ -106,6 +106,7 @@ export function ProductLanding() {
               <li><CircleCheck size={17} /> Versatile for rock, blues, pop, and jazz</li>
               <li><CircleCheck size={17} /> Suitable for growing and experienced players</li>
               <li><CircleCheck size={17} /> Free delivery across Nepal</li>
+              <li><CircleCheck size={17} /> One-year warranty included</li>
             </ul>
             <div className="order-controls">
               <div className="qty" aria-label="Quantity selector">
@@ -116,7 +117,7 @@ export function ProductLanding() {
               <Link className="btn btn-primary" href={checkoutHref}>Order now <ArrowRight size={16} /></Link>
             </div>
             <div className="total-line"><span>Your total</span><strong>{formatNpr(product.offerPrice * quantity)}</strong></div>
-            <p className="fine-print">No advance payment · Your order is confirmed by phone · Model specifications, accessories, and warranty are confirmed before dispatch.</p>
+            <p className="fine-print">No advance payment · Free delivery across Nepal · One-year warranty · Model specifications and accessories are confirmed before dispatch.</p>
           </div>
         </div>
       </section>
